@@ -1,0 +1,300 @@
+# Seoul 2025/26 configuration example from Tables 3–5. Load with VONT_schema.ttl.
+# No observed values, annual logs or parcel data. Equations use the notation of Supplement B.
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix seoul: <http://bist.skku.edu/vont/seoul#> .
+@prefix vont: <http://bist.skku.edu/vont#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+seoul:E1 a vont:DataProcessingTool ;
+    rdfs:label "Data Integrity"@en .
+
+seoul:E2 a vont:DataProcessingTool ;
+    rdfs:label "Season Weather"@en .
+
+seoul:KV2 a vont:Value ;
+    rdfs:label "Mitigate Emissions"@en ;
+    vont:isLinkedWith seoul:KVI_2_1 ;
+    vont:sdgTarget "13.2, 11.6" .
+
+seoul:KVI_1_1 a vont:ValueModel ;
+    rdfs:label "Unaddressed Excess Energy"@en ;
+    vont:directionOfImprovement "lower" ;
+    vont:isLinkedWith seoul:KV1 ;
+    vont:isObservedBy seoul:SV1 ;
+    vont:kviRole "use case" ;
+    vont:measurementExpression "KVI1.1 = 100 x sum_{b not in H} e_b / sum_b e_b; e_b = max(0, I_b - I~_g(b)) x A_b" ;
+    vont:measurementType "quantitative" ;
+    vont:priorityRank 2 ;
+    vont:referenceValue 20.0 ;
+    vont:targetValue 5.0 ;
+    vont:unit "%" ;
+    rdfs:comment "Share of excessive energy use left unidentified."@en .
+
+seoul:KVI_1_2 a vont:ValueModel ;
+    rdfs:label "Unaddressed Always-On Energy"@en ;
+    vont:directionOfImprovement "lower" ;
+    vont:isLinkedWith seoul:KV1 ;
+    vont:isObservedBy seoul:SV3 ;
+    vont:kviRole "use case" ;
+    vont:measurementExpression "KVI1.2 = 100 x sum_{b not in H_L} e^L_b / sum_b e^L_b; e^L_b = max(0, L_b - L~_g(b)) x A_b" ;
+    vont:measurementType "quantitative" ;
+    vont:priorityRank 3 ;
+    vont:referenceValue 20.0 ;
+    vont:targetValue 5.0 ;
+    vont:unit "%" ;
+    rdfs:comment "Share of unnecessary continuous energy use left unidentified."@en .
+
+seoul:KVI_1_3 a vont:ValueModel ;
+    rdfs:label "Verified Retrofit Savings"@en ;
+    vont:directionOfImprovement "higher" ;
+    vont:isLinkedWith seoul:KV1 ;
+    vont:isObservedBy seoul:SV4 ;
+    vont:kviRole "use case" ;
+    vont:measurementExpression "KVI1.3 = 100 x sum_{j in V} s_j / sum_{j in V} E^_j; s_j = (E^_j - E_j) - rho_P(j) x E^_j; over all retrofits graded up to and including the operation year (the record to date)" ;
+    vont:measurementType "quantitative" ;
+    vont:priorityRank 1 ;
+    vont:referenceValue 10.0 ;
+    vont:targetValue 28.3 ;
+    vont:unit "%" ;
+    rdfs:comment "Energy saved through verified retrofits."@en .
+
+seoul:KVI_1_4 a vont:ValueModel ;
+    rdfs:label "Withheld Non-Savings"@en ;
+    vont:directionOfImprovement "monitored" ;
+    vont:isLinkedWith seoul:KV1 ;
+    vont:isObservedBy seoul:SV4 ;
+    vont:kviRole "enabler" ;
+    vont:measurementExpression "KVI1.4 = 100 x sum_{j in X} (E^_j - E_j) / sum_{j in C} (E^_j - E_j); C apparent savings, X explained by an E3 or E4 screen; over all retrofits graded up to and including the operation year (the record to date)" ;
+    vont:measurementType "quantitative" ;
+    vont:measuresEnabler seoul:E3 ;
+    vont:priorityRank 4 ;
+    vont:unit "%" ;
+    rdfs:comment "Apparent savings excluded as unverifiable."@en .
+
+seoul:KVI_2_1 a vont:ValueModel ;
+    rdfs:label "Verified Avoided Emissions"@en ;
+    vont:directionOfImprovement "monitored" ;
+    vont:isLinkedWith seoul:KV2 ;
+    vont:isObservedBy seoul:SV4 ;
+    vont:kviRole "use case" ;
+    vont:measurementExpression "KVI2.1 = sum_{j in V} sum_f EF_f x s_j,f / 1000; over all retrofits graded up to and including the operation year (the record to date)" ;
+    vont:measurementType "quantitative" ;
+    vont:priorityRank 1 ;
+    vont:unit "t CO2e" ;
+    rdfs:comment "Emissions avoided through verified retrofit savings."@en .
+
+seoul:KVI_3_1 a vont:ValueModel ;
+    rdfs:label "Misallocated Support across Districts"@en ;
+    vont:directionOfImprovement "lower" ;
+    vont:isLinkedWith seoul:KV3 ;
+    vont:isObservedBy seoul:SV2 ;
+    vont:kviRole "use case" ;
+    vont:measurementExpression "KVI3.1 = 100 x 0.5 x sum_u |N(S_u)/N(S) - X_u/X|; X_u = sum_{b in u} e^h_b" ;
+    vont:measurementType "quantitative" ;
+    vont:priorityRank 1 ;
+    vont:referenceValue 30.0 ;
+    vont:targetValue 15.0 ;
+    vont:unit "%" ;
+    rdfs:comment "Share of winter support to reassign across districts by excess heating need."@en,
+        "The target was 10% through 2021/22 and 15% from 2022/23 onward."@en .
+
+seoul:KVI_3_2 a vont:ValueModel ;
+    rdfs:label "Old Housing Left Out"@en ;
+    vont:directionOfImprovement "lower" ;
+    vont:isLinkedWith seoul:KV3 ;
+    vont:isObservedBy seoul:SV2 ;
+    vont:kviRole "use case" ;
+    vont:measurementExpression "KVI3.2 = 100 x N(O minus S) / N(O); O = housing approved before 2001 with e^h_b > 0" ;
+    vont:measurementType "quantitative" ;
+    vont:priorityRank 3 ;
+    vont:referenceValue 80.0 ;
+    vont:targetValue 40.0 ;
+    vont:unit "%" ;
+    rdfs:comment "Share of older homes with excess heating needs left off the winter shortlist."@en .
+
+seoul:KVI_3_3 a vont:ValueModel ;
+    rdfs:label "Parcels Judged Outside Their Neighborhood"@en ;
+    vont:directionOfImprovement "lower" ;
+    vont:isLinkedWith seoul:KV3 ;
+    vont:isObservedBy seoul:SV1 ;
+    vont:kviRole "enabler" ;
+    vont:measurementExpression "KVI3.3 = 100 x N(b whose peer group widened to the district or Seoul) / N(benchmarked b)" ;
+    vont:measurementType "quantitative" ;
+    vont:measuresEnabler seoul:SV1 ;
+    vont:priorityRank 2 ;
+    vont:referenceValue 30.0 ;
+    vont:targetValue 10.0 ;
+    vont:unit "%" ;
+    rdfs:comment "Share of parcels benchmarked against peers outside their neighborhood."@en .
+
+seoul:KVI_4_1 a vont:ValueModel ;
+    rdfs:label "Unaddressed Weather Burden"@en ;
+    vont:directionOfImprovement "lower" ;
+    vont:isLinkedWith seoul:KV4 ;
+    vont:isObservedBy seoul:SV2 ;
+    vont:kviRole "use case" ;
+    vont:measurementExpression "KVI4.1 = 100 x sum_b [e^h_b x 1(b not in W_h) + e^c_b x 1(b not in W_c)] / sum_b (e^h_b + e^c_b)" ;
+    vont:measurementType "quantitative" ;
+    vont:priorityRank 2 ;
+    vont:referenceValue 30.0 ;
+    vont:targetValue 10.0 ;
+    vont:unit "%" ;
+    rdfs:comment "Share of excess heating and cooling energy missed by weather screening."@en .
+
+seoul:KVI_4_2 a vont:ValueModel ;
+    rdfs:label "Retrofits Without Weather Relief"@en ;
+    vont:directionOfImprovement "lower" ;
+    vont:isLinkedWith seoul:KV4 ;
+    vont:isObservedBy seoul:SV4 ;
+    vont:kviRole "use case" ;
+    vont:measurementExpression "KVI4.2 = 100 x N(j in V_w with peer-corrected z of the targeted slope > -2) / N(V_w); over all retrofits graded up to and including the operation year (the record to date)" ;
+    vont:measurementType "quantitative" ;
+    vont:priorityRank 1 ;
+    vont:referenceValue 50.0 ;
+    vont:targetValue 20.0 ;
+    vont:unit "%" ;
+    rdfs:comment "Share of verified roof or envelope retrofits that did not reduce the targeted use."@en .
+
+seoul:KVI_5_1 a vont:ValueModel ;
+    rdfs:label "Unverified Retrofit Claims"@en ;
+    vont:directionOfImprovement "lower" ;
+    vont:isLinkedWith seoul:KV5 ;
+    vont:isObservedBy seoul:SV4 ;
+    vont:kviRole "use case" ;
+    vont:measurementExpression "KVI5.1 = 100 x N(R minus V) / N(R); R documented retrofits with a qualified baseline and no screen; over all retrofits graded up to and including the operation year (the record to date)" ;
+    vont:measurementType "quantitative" ;
+    vont:priorityRank 3 ;
+    vont:referenceValue 50.0 ;
+    vont:targetValue 20.0 ;
+    vont:unit "%" ;
+    rdfs:comment "Share of eligible retrofit claims that SV4 could not verify."@en .
+
+seoul:KVI_5_2 a vont:ValueModel ;
+    rdfs:label "Planned Savings Not Delivered"@en ;
+    vont:directionOfImprovement "lower" ;
+    vont:isLinkedWith seoul:KV5 ;
+    vont:isObservedBy seoul:SV4 ;
+    vont:kviRole "use case" ;
+    vont:measurementExpression "KVI5.2 = 100 x N(j in V_p with s_j^up < p_j) / N(V_p); over all retrofits graded up to and including the operation year (the record to date)" ;
+    vont:measurementType "quantitative" ;
+    vont:priorityRank 1 ;
+    vont:referenceValue 50.0 ;
+    vont:targetValue 20.0 ;
+    vont:unit "%" ;
+    rdfs:comment "Share of verified retrofits whose upper savings estimate fell below plan."@en .
+
+seoul:KVI_5_3 a vont:ValueModel ;
+    rdfs:label "Unqualified Baselines"@en ;
+    vont:directionOfImprovement "lower" ;
+    vont:isLinkedWith seoul:KV5 ;
+    vont:isObservedBy seoul:SV4 ;
+    vont:kviRole "enabler" ;
+    vont:measurementExpression "KVI5.3 = 100 x N(meters of service-ready parcels without a qualified model) / N(meters of service-ready parcels)" ;
+    vont:measurementType "quantitative" ;
+    vont:measuresEnabler seoul:E4 ;
+    vont:priorityRank 2 ;
+    vont:referenceValue 70.0 ;
+    vont:targetValue 40.0 ;
+    vont:unit "%" ;
+    rdfs:comment "Share of meters on service-ready parcels without a reliable baseline."@en .
+
+seoul:Res_SV1 a vont:ServiceData ;
+    rdfs:label "SV1 benchmark and peer groups"@en .
+
+seoul:KV4 a vont:Value ;
+    rdfs:label "Strengthen Weather Resilience"@en ;
+    vont:isLinkedWith seoul:KVI_4_1,
+        seoul:KVI_4_2 ;
+    vont:sdgTarget "11.5, 13.1" .
+
+seoul:KV5 a vont:Value ;
+    rdfs:label "Verify Performance"@en ;
+    vont:isLinkedWith seoul:KVI_5_1,
+        seoul:KVI_5_2,
+        seoul:KVI_5_3 ;
+    vont:sdgTarget "12.6, 16.6, 17.19" .
+
+seoul:SV3 a vont:ServiceForHuman ;
+    rdfs:label "SV3 Base Load Check"@en ;
+    vont:creates seoul:KV1 ;
+    vont:dependsOnResource seoul:SV1 ;
+    vont:executionLevel "L2" ;
+    vont:observesKVI seoul:KVI_1_2 ;
+    vont:sharesResourceWith seoul:SV2,
+        seoul:SV4 ;
+    vont:uses seoul:E3,
+        seoul:E4,
+        seoul:Res_SV1 .
+
+seoul:E3 a vont:PhysicalModel ;
+    rdfs:label "Building Stock"@en .
+
+seoul:E4 a vont:BehaviorModel ;
+    rdfs:label "Parcel Change-Point Model"@en .
+
+seoul:KV3 a vont:Value ;
+    rdfs:label "Balance Energy Burden"@en ;
+    vont:isLinkedWith seoul:KVI_3_1,
+        seoul:KVI_3_2,
+        seoul:KVI_3_3 ;
+    vont:sdgTarget "7.1, 10.2, 11.3" .
+
+seoul:SV1 a vont:ServiceForHuman ;
+    rdfs:label "SV1 Seasonal Energy Benchmark"@en ;
+    vont:creates seoul:KV1,
+        seoul:KV3 ;
+    vont:executionLevel "L1" ;
+    vont:generates seoul:Res_SV1 ;
+    vont:observesKVI seoul:KVI_1_1,
+        seoul:KVI_3_3 ;
+    vont:providesEvidenceFor seoul:SV2,
+        seoul:SV3 ;
+    vont:sharesResourceWith seoul:SV4 ;
+    vont:uses seoul:E3,
+        seoul:E4 .
+
+seoul:SV2 a vont:ServiceForHuman ;
+    rdfs:label "SV2 Weather Response Check"@en ;
+    vont:creates seoul:KV3,
+        seoul:KV4 ;
+    vont:dependsOnResource seoul:SV1 ;
+    vont:executionLevel "L2" ;
+    vont:observesKVI seoul:KVI_3_1,
+        seoul:KVI_3_2,
+        seoul:KVI_4_1 ;
+    vont:sharesResourceWith seoul:SV3,
+        seoul:SV4 ;
+    vont:uses seoul:E3,
+        seoul:E4,
+        seoul:Res_SV1 .
+
+seoul:KV1 a vont:Value ;
+    rdfs:label "Reduce Energy Use"@en ;
+    vont:isLinkedWith seoul:KVI_1_1,
+        seoul:KVI_1_2,
+        seoul:KVI_1_3,
+        seoul:KVI_1_4 ;
+    vont:sdgTarget "7.3, 12.2" .
+
+seoul:SV4 a vont:ServiceForHuman ;
+    rdfs:label "SV4 Seasonal Retrofit Savings Check"@en ;
+    vont:creates seoul:KV1,
+        seoul:KV2,
+        seoul:KV4,
+        seoul:KV5 ;
+    vont:executionLevel "L1" ;
+    vont:observesKVI seoul:KVI_1_3,
+        seoul:KVI_1_4,
+        seoul:KVI_2_1,
+        seoul:KVI_4_2,
+        seoul:KVI_5_1,
+        seoul:KVI_5_2,
+        seoul:KVI_5_3 ;
+    vont:sharesResourceWith seoul:SV1,
+        seoul:SV2,
+        seoul:SV3 ;
+    vont:uses seoul:E1,
+        seoul:E2,
+        seoul:E3,
+        seoul:E4 .
+

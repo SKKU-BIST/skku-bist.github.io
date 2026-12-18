@@ -1,0 +1,499 @@
+# VONT: a value-centric service ontology (schema).
+# Classes, subclasses, object properties (relationships) and datatype properties.
+# Authors: Syed Mostasim Hasnain Saif, Sebin Choi, Sungmin Yoon (BIST, Sungkyunkwan University).
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix vann: <http://purl.org/vocab/vann/> .
+@prefix vont: <http://bist.skku.edu/vont#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+<http://bist.skku.edu/vont> a owl:Ontology ;
+    rdfs:label "VONT: a value-centric service ontology"@en ;
+    dcterms:creator "Sebin Choi",
+        "Sungmin Yoon",
+        "Syed Mostasim Hasnain Saif" ;
+    dcterms:description "VONT (Value-Centric Service Ontology) describes interconnected services: who requests and verifies them and sets the values of their data, such as targets (Actor), the resources they use, generate and own (Resource: data, tools, AI agents and virtual models), the physical entities they act on, the laws that govern them, and the values they create for their users (Value), evidenced by key value indicators (KVIs, value models) and their timestamped observations, and the dated outcome of each key value (key value observations). Its extensions declare how services are interconnected: dependencies on another service's output, shared virtual models, and evidence one service provides for another service's KVI."@en ;
+    dcterms:modified "2026-12-18"^^xsd:date ;
+    dcterms:title "VONT: a value-centric service ontology"@en ;
+    vann:preferredNamespacePrefix "vont" ;
+    vann:preferredNamespaceUri "http://bist.skku.edu/vont#" .
+
+vont:AdministrativeRegion a owl:Class ;
+    rdfs:label "AdministrativeRegion"@en ;
+    rdfs:comment "An administrative region, such as a district, that bounds the area the services cover"@en ;
+    rdfs:subClassOf vont:PhysicalEntity .
+
+vont:AgentData a owl:Class ;
+    rdfs:label "AgentData"@en ;
+    rdfs:comment "Data an AI agent generates, such as the key-value argument of a KVI evaluation agent"@en ;
+    rdfs:subClassOf vont:Data .
+
+vont:AgentLog a owl:Class ;
+    rdfs:label "AgentLog"@en ;
+    rdfs:comment "The record of the work of an AI agent: its tool calls, its decisions and its token use"@en ;
+    rdfs:subClassOf vont:Data .
+
+vont:DataProcessingTool a owl:Class ;
+    rdfs:label "DataProcessingTool"@en ;
+    rdfs:comment "A tool that cleans, joins or transforms data into the Data that services and virtual models use, without running a model"@en ;
+    rdfs:subClassOf vont:Tool .
+
+vont:LawRetrievalTool a owl:Class ;
+    rdfs:label "LawRetrievalTool"@en ;
+    rdfs:comment "A tool that retrieves the laws, standards and goals that govern a service"@en ;
+    rdfs:subClassOf vont:Tool .
+
+vont:Meter a owl:Class ;
+    rdfs:label "Meter"@en ;
+    rdfs:comment "An energy meter whose readings are billed"@en ;
+    rdfs:subClassOf vont:PhysicalEntity .
+
+vont:Parcel a owl:Class ;
+    rdfs:label "Parcel"@en ;
+    rdfs:comment "A land parcel, a unit at which energy use is reported, for example in energy bills"@en ;
+    rdfs:subClassOf vont:PhysicalEntity .
+
+vont:RuleRetrievalTool a owl:Class ;
+    rdfs:label "RuleRetrievalTool"@en ;
+    rdfs:comment "A tool that retrieves the rule model of a service: its decision rule, parameters and bounds"@en ;
+    rdfs:subClassOf vont:Tool .
+
+vont:Sensor a owl:Class ;
+    rdfs:label "Sensor"@en ;
+    rdfs:comment "A sensor, such as the thermometer of a weather station"@en ;
+    rdfs:subClassOf vont:PhysicalEntity .
+
+vont:SensorData a owl:Class ;
+    rdfs:label "SensorData"@en ;
+    rdfs:comment "Data measured by a sensor or meter, such as energy bills read from meters and temperatures from a weather station"@en ;
+    rdfs:subClassOf vont:Data .
+
+vont:ServiceData a owl:Class ;
+    rdfs:label "ServiceData"@en ;
+    rdfs:comment "Data a service generates as its result, such as its output table, its KVI table and its KVI priority profile"@en ;
+    rdfs:subClassOf vont:Data .
+
+vont:ServiceForHuman a owl:Class ;
+    rdfs:label "ServiceForHuman"@en ;
+    rdfs:comment "A service requested by and delivered to a human actor"@en ;
+    rdfs:subClassOf vont:Service .
+
+vont:ServiceLog a owl:Class ;
+    rdfs:label "ServiceLog"@en ;
+    rdfs:comment "The execution record of a service run: the settings, the resources read, the outputs written and the times"@en ;
+    rdfs:subClassOf vont:Data .
+
+vont:SimulationTool a owl:Class ;
+    rdfs:label "SimulationTool"@en ;
+    rdfs:comment "A tool that runs a model, such as a modeling and simulation tool that runs shared virtual models"@en ;
+    rdfs:subClassOf vont:Tool .
+
+vont:ValueRetrievalTool a owl:Class ;
+    rdfs:label "ValueRetrievalTool"@en ;
+    rdfs:comment "A tool that retrieves the key values and KVI definitions of the value model"@en ;
+    rdfs:subClassOf vont:Tool .
+
+vont:VisualizationTool a owl:Class ;
+    rdfs:label "VisualizationTool"@en ;
+    rdfs:comment "A tool that draws the figures of a service"@en ;
+    rdfs:subClassOf vont:Tool .
+
+vont:addedAt a owl:DatatypeProperty ;
+    rdfs:label "addedAt"@en ;
+    rdfs:comment "When a resource (data, tool, AI agent or virtual model) was added to the service operation, so that the services that use it can run from then on"@en ;
+    rdfs:domain vont:Resource ;
+    rdfs:range xsd:dateTime .
+
+vont:attainment a owl:DatatypeProperty ;
+    rdfs:label "attainment"@en ;
+    rdfs:comment "attainment: 0 at the reference value, 1 at the target value"@en ;
+    rdfs:domain vont:KVIObservation ;
+    rdfs:range xsd:decimal .
+
+vont:dependsOnModel a owl:ObjectProperty,
+        owl:TransitiveProperty ;
+    rdfs:label "dependsOnModel"@en ;
+    rdfs:comment "the model or tool reads data generated by the other model or tool, which runs first (transitive)"@en ;
+    rdfs:domain [ a owl:Class ;
+            owl:unionOf ( vont:VirtualModel vont:Tool ) ] ;
+    rdfs:range [ a owl:Class ;
+            owl:unionOf ( vont:VirtualModel vont:Tool ) ] .
+
+vont:dependsOnResource a owl:ObjectProperty,
+        owl:TransitiveProperty ;
+    rdfs:label "dependsOnResource"@en ;
+    rdfs:comment "The subject service requires an output of the object service. The object service runs first. This dependency is transitive."@en ;
+    rdfs:domain vont:Service ;
+    rdfs:range vont:Service .
+
+vont:directionOfImprovement a owl:DatatypeProperty ;
+    rdfs:label "directionOfImprovement"@en ;
+    rdfs:comment "The direction of improvement for a scored KVI is higher or lower. The Seoul example uses monitored for an unscored KVI."@en ;
+    rdfs:domain vont:ValueModel ;
+    rdfs:range xsd:string .
+
+vont:executionLevel a owl:DatatypeProperty ;
+    rdfs:label "executionLevel"@en ;
+    rdfs:comment "Execution level determined by output dependencies. L1 services need no upstream service output. Other services run one level above their deepest prerequisite."@en ;
+    rdfs:domain vont:Service ;
+    rdfs:range xsd:string .
+
+vont:hasObservation a owl:ObjectProperty ;
+    rdfs:label "hasObservation"@en ;
+    rdfs:comment "inverse of observationOf"@en ;
+    owl:inverseOf vont:observationOf .
+
+vont:isAssignedTo a owl:ObjectProperty ;
+    rdfs:label "isAssignedTo"@en ;
+    rdfs:comment "inverse of isAssignedWith"@en ;
+    owl:inverseOf vont:isAssignedWith .
+
+vont:isCreatedBy a owl:ObjectProperty ;
+    rdfs:label "isCreatedBy"@en ;
+    rdfs:comment "inverse of creates"@en ;
+    owl:inverseOf vont:creates .
+
+vont:isExpectedBy a owl:ObjectProperty ;
+    rdfs:label "isExpectedBy"@en ;
+    rdfs:comment "inverse of expects"@en ;
+    owl:inverseOf vont:expects .
+
+vont:isGeneratedBy a owl:ObjectProperty ;
+    rdfs:label "isGeneratedBy"@en ;
+    rdfs:comment "inverse of generates"@en ;
+    owl:inverseOf vont:generates .
+
+vont:isGovernedBy a owl:ObjectProperty ;
+    rdfs:label "isGovernedBy"@en ;
+    rdfs:comment "inverse of governs"@en ;
+    owl:inverseOf vont:governs .
+
+vont:isLinkedWith a owl:ObjectProperty,
+        owl:SymmetricProperty ;
+    rdfs:label "isLinkedWith"@en ;
+    rdfs:comment "generic symmetric association of the core schema: a KVI with its key value, a resource with the model that uses it, an agent with another agent; KVI observations use observationOf"@en ;
+    rdfs:domain [ a owl:Class ;
+            owl:unionOf ( vont:Value vont:Service vont:Resource vont:PhysicalEntity ) ] ;
+    rdfs:range [ a owl:Class ;
+            owl:unionOf ( vont:Value vont:Service vont:Resource vont:PhysicalEntity ) ] .
+
+vont:isObservedBy a owl:ObjectProperty ;
+    rdfs:label "isObservedBy"@en ;
+    rdfs:comment "inverse of observesKVI"@en ;
+    owl:inverseOf vont:observesKVI .
+
+vont:isPhysicalEntityRegulatedByLaw a owl:ObjectProperty ;
+    rdfs:label "isPhysicalEntityRegulatedByLaw"@en ;
+    rdfs:comment "inverse of hasRegulationsAboutPhysicalEntity"@en ;
+    owl:inverseOf vont:hasRegulationsAboutPhysicalEntity .
+
+vont:isRequestedBy a owl:ObjectProperty ;
+    rdfs:label "isRequestedBy"@en ;
+    rdfs:comment "inverse of requests"@en ;
+    owl:inverseOf vont:requests .
+
+vont:isResourceRegulatedByLaw a owl:ObjectProperty ;
+    rdfs:label "isResourceRegulatedByLaw"@en ;
+    rdfs:comment "inverse of hasRegulationsAboutResource"@en ;
+    owl:inverseOf vont:hasRegulationsAboutResource .
+
+vont:isSetBy a owl:ObjectProperty ;
+    rdfs:label "isSetBy"@en ;
+    rdfs:comment "inverse of sets"@en ;
+    owl:inverseOf vont:sets .
+
+vont:isTargetedBy a owl:ObjectProperty ;
+    rdfs:label "isTargetedBy"@en ;
+    rdfs:comment "inverse of targets"@en ;
+    owl:inverseOf vont:targets .
+
+vont:isUsedBy a owl:ObjectProperty ;
+    rdfs:label "isUsedBy"@en ;
+    rdfs:comment "inverse of uses"@en ;
+    owl:inverseOf vont:uses .
+
+vont:isVerifiedBy a owl:ObjectProperty ;
+    rdfs:label "isVerifiedBy"@en ;
+    rdfs:comment "inverse of verifies"@en ;
+    owl:inverseOf vont:verifies .
+
+vont:kviRole a owl:DatatypeProperty ;
+    rdfs:label "kvi role"@en ;
+    rdfs:comment "The role of a ValueModel instance. The string “use case” denotes a service outcome indicator. The string “enabler” denotes an indicator assessing a supporting service or model identified by measuresEnabler."@en ;
+    rdfs:domain vont:ValueModel ;
+    rdfs:range xsd:string .
+
+vont:meanAttainment a owl:DatatypeProperty ;
+    rdfs:label "meanAttainment"@en ;
+    rdfs:comment "Mean of the available scored KVI attainments for a key value in a given period, recorded as text. The Seoul study weights these scores equally."@en ;
+    rdfs:domain vont:KeyValueObservation ;
+    rdfs:range xsd:string .
+
+vont:measurementExpression a owl:DatatypeProperty ;
+    rdfs:label "measurementExpression"@en ;
+    rdfs:comment "how the KVI is computed from observable resources"@en ;
+    rdfs:domain vont:ValueModel ;
+    rdfs:range xsd:string .
+
+vont:measurementType a owl:DatatypeProperty ;
+    rdfs:label "measurementType"@en ;
+    rdfs:comment "quantitative or qualitative"@en ;
+    rdfs:domain vont:ValueModel ;
+    rdfs:range xsd:string .
+
+vont:measuresEnabler a owl:ObjectProperty ;
+    rdfs:label "measuresEnabler"@en ;
+    rdfs:comment "the shared model or service that a KVI with the role \"enabler\" evaluates"@en ;
+    rdfs:domain vont:ValueModel ;
+    rdfs:range [ a owl:Class ;
+            owl:unionOf ( vont:VirtualModel vont:Service ) ] .
+
+vont:observationStatus a owl:DatatypeProperty ;
+    rdfs:label "observationStatus"@en ;
+    rdfs:comment "computed, provisional or not observable"@en ;
+    rdfs:domain vont:KVIObservation ;
+    rdfs:range xsd:string .
+
+vont:observedAt a owl:DatatypeProperty ;
+    rdfs:label "observedAt"@en ;
+    rdfs:comment "time of the observation of a KVI or of a key value"@en ;
+    rdfs:domain [ a owl:Class ;
+            owl:unionOf ( vont:KVIObservation vont:KeyValueObservation ) ] ;
+    rdfs:range xsd:dateTime .
+
+vont:observedValue a owl:DatatypeProperty ;
+    rdfs:label "observedValue"@en ;
+    rdfs:comment "observed value of the KVI"@en ;
+    rdfs:domain vont:KVIObservation ;
+    rdfs:range xsd:decimal .
+
+vont:priorityRank a owl:DatatypeProperty ;
+    rdfs:label "priorityRank"@en ;
+    rdfs:comment "rank of a KVI within its key value, of an observation within its service, or of a key value (on the key value, and per run on its key value observation)"@en ;
+    rdfs:domain [ a owl:Class ;
+            owl:unionOf ( vont:ValueModel vont:KVIObservation vont:Value vont:KeyValueObservation ) ] ;
+    rdfs:range xsd:integer .
+
+vont:providesEvidenceFor a owl:ObjectProperty ;
+    rdfs:label "providesEvidenceFor"@en ;
+    rdfs:comment "The subject service supplies output used as evidence for a KVI of the object service. This link records the direction of evidence provision."@en ;
+    rdfs:domain vont:Service ;
+    rdfs:range vont:Service .
+
+vont:referenceValue a owl:DatatypeProperty ;
+    rdfs:label "referenceValue"@en ;
+    rdfs:comment "value at which attainment is 0"@en ;
+    rdfs:domain vont:ValueModel ;
+    rdfs:range xsd:decimal .
+
+vont:replaces a owl:ObjectProperty ;
+    rdfs:label "replaces"@en ;
+    rdfs:comment "A newer version of a data set or model takes the place of an older one in the service operation; the services that used the older one use the newer one"@en ;
+    rdfs:domain vont:Resource ;
+    rdfs:range vont:Resource .
+
+vont:sdgTarget a owl:DatatypeProperty ;
+    rdfs:label "sdgTarget"@en ;
+    rdfs:comment "SDG target the key value is anchored to"@en ;
+    rdfs:domain vont:Value ;
+    rdfs:range xsd:string .
+
+vont:sharesResourceWith a owl:ObjectProperty,
+        owl:SymmetricProperty ;
+    rdfs:label "sharesResourceWith"@en ;
+    rdfs:comment "Two services use a common resource, such as a virtual model. This symmetric link alone imposes no execution order."@en ;
+    rdfs:domain vont:Service ;
+    rdfs:range vont:Service .
+
+vont:targetValue a owl:DatatypeProperty ;
+    rdfs:label "targetValue"@en ;
+    rdfs:comment "value at which attainment is 1 (optional; a KVI without one is monitored, not scored)"@en ;
+    rdfs:domain vont:ValueModel ;
+    rdfs:range xsd:decimal .
+
+vont:unit a owl:DatatypeProperty ;
+    rdfs:label "unit"@en ;
+    rdfs:comment "unit of the KVI (text: %, count or t CO2e)"@en ;
+    rdfs:domain vont:ValueModel ;
+    rdfs:range xsd:string .
+
+vont:valueOutcome a owl:DatatypeProperty ;
+    rdfs:label "valueOutcome"@en ;
+    rdfs:comment "outcome of the key value in the run: served, partly served, not served, not scored or not observable"@en ;
+    rdfs:domain vont:KeyValueObservation ;
+    rdfs:range xsd:string .
+
+vont:AIAgent a owl:Class ;
+    rdfs:label "AIAgent"@en ;
+    rdfs:comment "An AI agent: a language-model agent that operates the tools of a service, evaluates KVIs, ranks them or answers questions"@en ;
+    rdfs:subClassOf vont:Resource .
+
+vont:BehaviorModel a owl:Class ;
+    rdfs:label "BehaviorModel"@en ;
+    rdfs:comment "A behavior model"@en ;
+    rdfs:subClassOf vont:VirtualModel .
+
+vont:GeometricModel a owl:Class ;
+    rdfs:label "GeometricModel"@en ;
+    rdfs:comment "A geometric model: the shape and layout of physical entities"@en ;
+    rdfs:subClassOf vont:VirtualModel .
+
+vont:PhysicalModel a owl:Class ;
+    rdfs:label "PhysicalModel"@en ;
+    rdfs:comment "A physical model"@en ;
+    rdfs:subClassOf vont:VirtualModel .
+
+vont:RuleModel a owl:Class ;
+    rdfs:label "RuleModel"@en ;
+    rdfs:comment "A rule model: what the service decides, with parameters and bounds"@en ;
+    rdfs:subClassOf vont:VirtualModel .
+
+vont:creates a owl:ObjectProperty ;
+    rdfs:label "creates"@en ;
+    rdfs:comment "the service serves the key value"@en ;
+    rdfs:domain vont:Service ;
+    rdfs:range vont:Value .
+
+vont:expects a owl:ObjectProperty ;
+    rdfs:label "expects"@en ;
+    rdfs:comment "the actor expects the key value"@en ;
+    rdfs:domain vont:Actor ;
+    rdfs:range vont:Value .
+
+vont:generates a owl:ObjectProperty ;
+    rdfs:label "generates"@en ;
+    rdfs:comment "a service or an AI agent produces the resource; a service owns the resources it generates"@en ;
+    rdfs:domain [ a owl:Class ;
+            owl:unionOf ( vont:Service vont:AIAgent ) ] ;
+    rdfs:range vont:Resource .
+
+vont:governs a owl:ObjectProperty ;
+    rdfs:label "governs"@en ;
+    rdfs:comment "the law or standard governs the service"@en ;
+    rdfs:domain vont:Law ;
+    rdfs:range vont:Service .
+
+vont:hasRegulationsAboutPhysicalEntity a owl:ObjectProperty ;
+    rdfs:label "hasRegulationsAboutPhysicalEntity"@en ;
+    rdfs:comment "the law regulates the physical entity"@en ;
+    rdfs:domain vont:Law ;
+    rdfs:range vont:PhysicalEntity .
+
+vont:hasRegulationsAboutResource a owl:ObjectProperty ;
+    rdfs:label "hasRegulationsAboutResource"@en ;
+    rdfs:comment "the law regulates the resource"@en ;
+    rdfs:domain vont:Law ;
+    rdfs:range vont:Resource .
+
+vont:isAssignedWith a owl:ObjectProperty ;
+    rdfs:label "isAssignedWith"@en ;
+    rdfs:comment "the service acts on the physical entity"@en ;
+    rdfs:domain vont:Service ;
+    rdfs:range vont:PhysicalEntity .
+
+vont:observationOf a owl:ObjectProperty ;
+    rdfs:label "observationOf"@en ;
+    rdfs:comment "The KVI or key value a dated observation records: a KVI observation is a value of a KVI, generated by the service that computes it; a key value observation is the outcome of a key value in one run"@en ;
+    rdfs:domain [ a owl:Class ;
+            owl:unionOf ( vont:KVIObservation vont:KeyValueObservation ) ] ;
+    rdfs:range [ a owl:Class ;
+            owl:unionOf ( vont:ValueModel vont:Value ) ] .
+
+vont:observesKVI a owl:ObjectProperty ;
+    rdfs:label "observesKVI"@en ;
+    rdfs:comment "Links a service to an indicator it assesses."@en ;
+    rdfs:domain vont:Service ;
+    rdfs:range vont:ValueModel .
+
+vont:requests a owl:ObjectProperty ;
+    rdfs:label "requests"@en ;
+    rdfs:comment "the actor asks for the service"@en ;
+    rdfs:domain vont:Actor ;
+    rdfs:range vont:Service .
+
+vont:sets a owl:ObjectProperty ;
+    rdfs:label "sets"@en ;
+    rdfs:comment "the actor sets the value of the data, such as the target of a KVI"@en ;
+    rdfs:domain vont:Actor ;
+    rdfs:range vont:Data .
+
+vont:targets a owl:ObjectProperty ;
+    rdfs:label "targets"@en ;
+    rdfs:comment "the request of the actor concerns the physical entity"@en ;
+    rdfs:domain vont:Actor ;
+    rdfs:range vont:PhysicalEntity .
+
+vont:uses a owl:ObjectProperty ;
+    rdfs:label "uses"@en ;
+    rdfs:comment "the service reads the resource"@en ;
+    rdfs:domain vont:Service ;
+    rdfs:range vont:Resource .
+
+vont:verifies a owl:ObjectProperty ;
+    rdfs:label "verifies"@en ;
+    rdfs:comment "the actor checks the results of the service"@en ;
+    rdfs:domain vont:Actor ;
+    rdfs:range vont:Service .
+
+vont:Law a owl:Class ;
+    rdfs:label "Law"@en ;
+    rdfs:comment "A law that governs services and has regulations about physical entities and resources"@en .
+
+vont:KeyValueObservation a owl:Class ;
+    rdfs:label "KeyValueObservation"@en ;
+    rdfs:comment "A dated outcome of one key value in one run: whether the key value was served, partly served, not served or not scored, with the mean attainment of its scored KVIs and its rank"@en ;
+    rdfs:subClassOf vont:Data .
+
+vont:Actor a owl:Class ;
+    rdfs:label "Actor"@en ;
+    rdfs:comment "Who requests and verifies services, expects values and targets physical entities"@en .
+
+vont:KVIObservation a owl:Class ;
+    rdfs:label "KVIObservation"@en ;
+    rdfs:comment "A timestamped observation of a KVI produced by one service in one run (evidence during service operation)"@en ;
+    rdfs:subClassOf vont:Data .
+
+vont:Data a owl:Class ;
+    rdfs:label "Data"@en ;
+    rdfs:comment "Data a service uses or generates; timestamped observations are Data"@en ;
+    rdfs:subClassOf vont:Resource .
+
+vont:Tool a owl:Class ;
+    rdfs:label "Tool"@en ;
+    rdfs:comment "A tool a service uses"@en ;
+    rdfs:subClassOf vont:Resource .
+
+vont:Value a owl:Class ;
+    rdfs:label "Value"@en ;
+    rdfs:comment "The benefit an actor expects from one or more services. A key value (KV) can be linked to an SDG target and assessed by several indicators."@en .
+
+vont:VirtualModel a owl:Class ;
+    rdfs:label "VirtualModel"@en ;
+    rdfs:comment "A model of the world the service reasons with"@en ;
+    rdfs:subClassOf vont:Resource .
+
+vont:PhysicalEntity a owl:Class ;
+    rdfs:label "PhysicalEntity"@en ;
+    rdfs:comment "A physical entity the services act on"@en .
+
+vont:ValueModel a owl:Class ;
+    rdfs:label "ValueModel"@en ;
+    rdfs:comment "A virtual model defining how to calculate a key value indicator (KVI) from inputs and assess it where reference and target values are available. Each KVI is an instance of ValueModel linked to its Value through isLinkedWith."@en ;
+    rdfs:subClassOf vont:VirtualModel .
+
+vont:Resource a owl:Class ;
+    rdfs:label "Resource"@en ;
+    rdfs:comment "Anything a service uses or generates"@en .
+
+vont:Service a owl:Class ;
+    rdfs:label "Service"@en ;
+    rdfs:comment "A service: it is requested and verified by an actor, uses and generates resources, acts on physical entities, is governed by laws and creates values"@en .
+
+[] a owl:AllDisjointClasses ;
+    owl:members ( vont:Actor vont:Service vont:Resource vont:Law vont:PhysicalEntity vont:Value ) .
+
+[] a owl:AllDisjointClasses ;
+    owl:members ( vont:PhysicalModel vont:BehaviorModel vont:GeometricModel vont:RuleModel vont:ValueModel ) .
+
